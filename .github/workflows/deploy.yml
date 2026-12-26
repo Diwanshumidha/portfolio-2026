@@ -47,8 +47,11 @@ jobs:
       - name: Lint
         run: npx eslint .
 
+      # A fresh checkout has no next-env.d.ts or route types (LayoutProps, image imports); generate them first.
       - name: Type check
-        run: npx tsc --noEmit
+        run: |
+          npx next typegen
+          npx tsc --noEmit
 
       - name: Build (static export for Cloudflare)
         run: npm run build:cloudflare
