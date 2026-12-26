@@ -42,8 +42,6 @@ next-env.d.ts
 
 !.env.example
 
-# project videos live on the video host (see lib/media.ts); kept locally for development only
-/public/video/*.mp4
 
 # local Cloudflare dev data (wrangler pages dev)
 /.wrangler/
