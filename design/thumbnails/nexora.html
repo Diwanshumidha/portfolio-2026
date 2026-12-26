@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--bg:#0d0e12;--deep:#090a0d;--panel:#111318;--surface:#15171d;--line:#1e2129;--dot:#1c1f27;--text:#ecedf0;--muted:#9ba1ae;--faint:#4a4f5c;--accent:#c6f36b;--net:#9db5ff;--pending:#f5c26b;--err:#ff8a7a}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:1100px;overflow:hidden;background:var(--deep);font:400 15px/1.45 Inter,sans-serif;color:var(--text);
+ background-image:radial-gradient(var(--dot) 1.4px,transparent 1.4px);background-size:22px 22px;position:relative}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 55% 45%,rgba(198,243,107,.10),transparent 70%)}
+.win{position:absolute;left:150px;top:200px;width:820px;height:560px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 60px 120px -30px #000,0 0 0 1px rgba(255,255,255,.02);display:grid;grid-template-columns:64px 1fr;overflow:hidden}
+.rail{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 0}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--bg);font:600 16px "Space Grotesk"}
+.ri{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--faint)}
+.ri.on{border-color:var(--accent);background:rgba(198,243,107,.12)}
+.main{padding:28px 34px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between}
+.crumb{font:500 12px "JetBrains Mono";color:var(--muted);letter-spacing:.02em}
+.live{display:flex;gap:8px;align-items:center;font:500 12px "JetBrains Mono";color:var(--accent)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.ask{margin-top:26px;display:flex;gap:12px;align-items:flex-start}
+.av{width:34px;height:34px;border-radius:50%;background:#2a2c33;display:grid;place-items:center;font:600 13px Inter;color:#d9a77b;flex:none}
+.ask p{font:500 26px/1.2 "Space Grotesk";letter-spacing:-.01em}
+.ask small{display:block;color:var(--muted);font:400 13px Inter;margin-top:6px}
+.plan{margin-top:26px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.ph{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font:500 12px "JetBrains Mono";color:var(--muted)}
+.ph b{color:var(--pending);font-weight:500}
+.mv{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font:500 14px Inter}
+.mv:last-child{border:0}
+.mv .k{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 11px "JetBrains Mono"}
+.mv span{color:var(--muted);font:400 13px "JetBrains Mono"}
+.mv span em{color:var(--text);font-style:normal}
+.mv .n{font:500 12px "JetBrains Mono";color:var(--muted);background:#1c1f27;border-radius:6px;padding:3px 8px}
+.acts{margin-top:auto;display:flex;gap:12px;align-items:center}
+.btn{padding:12px 22px;border-radius:10px;font:600 14px Inter}
+.ok{background:var(--accent);color:var(--bg);box-shadow:0 0 0 4px rgba(198,243,107,.12)}
+.no{border:1px solid var(--line);color:var(--muted)}
+.acts small{margin-left:auto;font:400 12px "JetBrains Mono";color:var(--faint)}
+.code{position:absolute;right:96px;top:96px;width:430px;background:#0b0c10;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:400 13.5px/1.75 "JetBrains Mono";box-shadow:0 40px 80px -20px #000;transform:rotate(2deg)}
+.code .h{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-bottom:10px;letter-spacing:.04em}
+.code .h b{color:var(--accent);font-weight:500}
+.c1{color:#c792ea}.c2{color:var(--net)}.c3{color:var(--accent)}.c4{color:var(--faint)}.c5{color:#f5c26b}
+.chip{position:absolute;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 13px Inter;color:var(--muted);box-shadow:0 20px 40px -12px #000}
+.chip i{width:8px;height:8px;border-radius:50%}
+.c-a{left:150px;top:820px}.c-b{right:96px;bottom:150px}
+.shield{position:absolute;right:96px;top:690px;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 40px 80px -20px #000}
+.shield h4{font:500 12px "JetBrains Mono";color:var(--muted);margin-bottom:12px;letter-spacing:.04em}
+.f{display:flex;justify-content:space-between;font:400 13px "JetBrains Mono";padding:7px 0;border-top:1px solid var(--line)}
+.f b{font-weight:500;color:var(--accent)}.f u{text-decoration:none;color:var(--err)}
+</style></head><body>
+<div class="win">
+ <div class="rail"><div class="logo">n</div><div class="ri on"></div><div class="ri"></div><div class="ri"></div><div class="ri"></div></div>
+ <div class="main">
+  <div class="top"><span class="crumb">approvals / job #218</span><span class="live"><i></i>MCP connected</span></div>
+  <div class="ask"><div class="av">C</div><div><p>“Tidy up my Downloads folder”</p><small>Claude wants to run this plan. Nothing has moved yet.</small></div></div>
+  <div class="plan">
+   <div class="ph"><span>PLAN · 14 files</span><b>● waiting for you</b></div>
+   <div class="mv"><span class="k" style="background:rgba(157,181,255,.14);color:var(--net)">→</span><span><em>6 invoices</em> → Documents/Invoices/2026</span><span class="n">pdf</span></div>
+   <div class="mv"><span class="k" style="background:rgba(198,243,107,.14);color:var(--accent)">→</span><span><em>5 screenshots</em> → Pictures/Screens</span><span class="n">png</span></div>
+   <div class="mv"><span class="k" style="background:rgba(245,194,107,.14);color:var(--pending)">→</span><span><em>3 installers</em> → Archive/Installers</span><span class="n">deb</span></div>
+   <div class="mv"><span class="k" style="background:rgba(255,138,122,.12);color:var(--err)">✕</span><span><em>0 deleted</em> · backup kept for 30 days</span><span class="n">safe</span></div>
+  </div>
+  <div class="acts"><span class="btn ok">Approve &amp; run</span><span class="btn no">Reject</span><small>preview before apply</small></div>
+ </div>
+</div>
+<div class="code"><div class="h"><span>CODE MODE · one round trip</span><b>tidy.ts</b></div>
+<span class="c1">const</span> files = <span class="c1">await</span> <span class="c2">fs</span>.list(<span class="c3">"~/Downloads"</span>)<br>
+<span class="c1">const</span> plan = groupByType(files)<br>
+<span class="c1">await</span> <span class="c2">nexora</span>.propose(plan)<br>
+<span class="c4">// waits for approval</span><br>
+<span class="c1">await</span> <span class="c2">fs</span>.moveAll(plan) <span class="c4">// </span><span class="c5">14 moved</span></div>
+<div class="shield"><h4>SANDBOX · trusted folders</h4>
+<div class="f"><span>~/Downloads</span><b>read · write</b></div>
+<div class="f"><span>~/Documents</span><b>write</b></div>
+<div class="f"><span>~/.ssh</span><u>blocked</u></div></div>
+<div class="chip c-a"><i style="background:var(--accent)"></i>Extensions run in their own process</div>
+</body></html>

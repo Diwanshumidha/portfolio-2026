@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--theme:#f97316;--ink:#1d1b19}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:1100px;overflow:hidden;font:400 15px/1.45 Inter,sans-serif;color:var(--ink);background:#fff3e8;position:relative}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 72% 60%,rgba(249,115,22,.22),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(249,115,22,.10),transparent 70%)}
+.site{position:absolute;left:90px;top:120px;width:860px;height:760px;background:#fff;border-radius:16px;box-shadow:0 50px 100px -30px rgba(120,50,0,.35),0 0 0 1px rgba(0,0,0,.05);overflow:hidden}
+.bar{height:44px;background:#f5f2ee;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #ece7e1}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ddd5cc}
+.url{margin-left:14px;background:#fff;border-radius:8px;padding:5px 14px;font:500 12px Inter;color:#8a8077;width:300px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 34px}
+.brand{font:700 18px Inter;letter-spacing:-.02em}
+.nav span{display:flex;gap:22px;font:500 13px Inter;color:#8a8077}
+.hero{padding:40px 34px 0}
+.hero h1{font:700 46px/1.02 Inter;letter-spacing:-.04em;width:420px}
+.hero p{margin-top:16px;color:#7a7067;width:380px}
+.prod{display:flex;gap:14px;margin-top:34px}
+.prod div{width:128px;height:150px;border-radius:12px;background:linear-gradient(160deg,#efe7de,#e2d6c9)}
+.widget{position:absolute;right:300px;top:310px;width:390px;background:#fff;border-radius:20px;box-shadow:0 40px 90px -20px rgba(90,40,0,.45),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;transform:translateX(150px)}
+.wh{background:var(--theme);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center}
+.wh .bot{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 15px Inter}
+.wh b{display:block;font:600 15px Inter}.wh small{font:400 12px Inter;opacity:.85}
+.msgs{padding:18px 18px 8px;display:flex;flex-direction:column;gap:10px;background:#fffaf6}
+.m{max-width:80%;padding:10px 14px;border-radius:16px;font:400 13.5px/1.4 Inter}
+.u{align-self:flex-end;background:var(--theme);color:#fff;border-bottom-right-radius:5px}
+.b{align-self:flex-start;background:#fff;border:1px solid #f0e6dc;border-bottom-left-radius:5px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap}
+.sugg span{font:500 12px Inter;color:#c2570c;border:1px solid #fbd3b5;background:#fff;border-radius:999px;padding:5px 11px}
+.join{align-self:center;font:500 11.5px Inter;color:#8a8077;display:flex;gap:8px;align-items:center;margin:4px 0}
+.join i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.agent{display:flex;gap:8px;align-items:flex-end}
+.agent .a{width:26px;height:26px;border-radius:50%;background:#2f2a26;color:#fff;display:grid;place-items:center;font:600 11px Inter;flex:none}
+.in{display:flex;gap:10px;padding:14px 16px;border-top:1px solid #f0e6dc;align-items:center}
+.in span{flex:1;font:400 13px Inter;color:#b0a69c}
+.in b{width:34px;height:34px;border-radius:50%;background:var(--theme);display:grid;place-items:center;color:#fff;font:700 15px Inter}
+.code{position:absolute;left:96px;top:760px;width:560px;background:#1d1b19;color:#e8e1da;border-radius:14px;padding:18px 22px;font:400 13.5px/1.75 "JetBrains Mono";box-shadow:0 40px 80px -20px rgba(60,25,0,.55);transform:rotate(-2deg)}
+.code .h{font-size:11.5px;color:#8a8077;margin-bottom:8px;letter-spacing:.04em}
+.k{color:#fb923c}.s{color:#fcd9b8}.c{color:#6f665e}
+.swatch{position:absolute;right:90px;top:96px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(90,40,0,.35);font:500 12px Inter;color:#8a8077}
+.swatch div{display:flex;gap:10px;margin-top:10px}
+.swatch i{width:30px;height:30px;border-radius:50%;display:block}
+.swatch i.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--theme)}
+.queue{position:absolute;right:90px;bottom:110px;width:290px;background:#1d1b19;color:#e8e1da;border-radius:14px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(60,25,0,.55)}
+.queue h4{font:500 11.5px "JetBrains Mono";color:#8a8077;letter-spacing:.04em;margin-bottom:10px}
+.q{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #2e2a26;font:500 13px Inter}
+.q small{font:400 11.5px "JetBrains Mono";color:#8a8077}
+.q b{font:600 11px Inter;background:var(--theme);color:#fff;border-radius:999px;padding:3px 9px}
+</style></head><body>
+<div class="site">
+ <div class="bar"><i></i><i></i><i></i><span class="url">northwind-coffee.com</span></div>
+ <div class="nav"><span class="brand">Northwind</span><span><a>Shop</a><a>Subscriptions</a><a>Help</a></span></div>
+ <div class="hero"><h1>Fresh beans, at your door every week.</h1><p>Roasted on Monday, shipped on Tuesday. Pause or skip any time.</p>
+ <div class="prod"><div></div><div></div><div></div></div></div>
+</div>
+<div class="widget">
+ <div class="wh"><span class="bot">N</span><div><b>Northwind help</b><small>AI assistant · replies instantly</small></div></div>
+ <div class="msgs">
+  <div class="m u">Can I change the address for tomorrow's delivery?</div>
+  <div class="m b">Yes, until 6 pm today. Open <b>Orders → Tuesday box → Edit address</b>, or I can pass you to the team.</div>
+  <div class="sugg"><span>Edit address</span><span>Skip this week</span><span>Talk to a person</span></div>
+  <div class="m u">Talk to a person please</div>
+  <div class="join"><i></i>Asha from support joined the chat</div>
+  <div class="agent"><span class="a">A</span><div class="m b">Hi! I've got your order open. What's the new address?</div></div>
+ </div>
+ <div class="in"><span>Type a message…</span><b>↑</b></div>
+</div>
+<div class="code"><div class="h">ONE SCRIPT TAG · ANY WEBSITE</div>
+<span class="c">&lt;div id="chat"&gt;&lt;/div&gt;</span><br>
+<span class="k">Chatbot</span>.mount(chat, {<br>
+&nbsp;&nbsp;api_key: <span class="s">"cb_live_…"</span>,<br>
+&nbsp;&nbsp;theme_color: <span class="s">"#f97316"</span><br>})</div>
+<div class="swatch">theme_color<div><i class="on" style="background:#f97316"></i><i style="background:#2563eb"></i><i style="background:#16a34a"></i><i style="background:#9333ea"></i><i style="background:#1d1b19"></i></div></div>
+<div class="queue"><h4>LIVE AGENTS · waitlist</h4>
+<div class="q"><span>Rahul M.<br><small>“refund for order 4471”</small></span><b>Pick up</b></div>
+<div class="q"><span>Sara K.<br><small>“grind size?”</small></span><b>Pick up</b></div></div>
+</body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--brand:oklch(.623 .188 260);--ink:oklch(.546 .215 260);--subtle:color-mix(in oklch,var(--brand) 14%,white);--bg:oklch(.976 .004 260);--fg:oklch(.22 .015 260);--mute:oklch(.55 .015 260);--line:oklch(.92 .006 260);--ok:#16a34a}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:1100px;overflow:hidden;font:400 14px/1.45 Geist,sans-serif;color:var(--fg);background:oklch(.94 .03 260);position:relative}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 30% 35%,color-mix(in oklch,var(--brand) 28%,transparent),transparent 70%),radial-gradient(40% 40% at 90% 90%,color-mix(in oklch,var(--brand) 18%,transparent),transparent 70%)}
+.app{position:absolute;left:70px;top:150px;width:690px;height:700px;background:var(--bg);border-radius:16px;box-shadow:0 50px 100px -30px rgba(30,30,90,.45),0 0 0 1px rgba(0,0,0,.05);display:grid;grid-template-columns:160px 1fr;overflow:hidden}
+.side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.lg{display:flex;gap:9px;align-items:center;font:700 16px Geist;letter-spacing:-.02em;margin:0 6px 18px}
+.lg i{width:24px;height:24px;border-radius:7px;background:var(--brand);display:grid;place-items:center;color:#fff;font:700 13px Geist;font-style:normal}
+.it{padding:8px 10px;border-radius:8px;font:500 13px Geist;color:var(--mute)}
+.it.on{background:var(--subtle);color:var(--ink)}
+.main{padding:24px 26px}
+.t{display:flex;justify-content:space-between;align-items:center}
+.t h2{font:600 20px Geist;letter-spacing:-.02em}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:9px;padding:3px;font:500 12px Geist}
+.seg span{padding:5px 12px;border-radius:6px;color:var(--mute)}
+.seg .on{background:var(--brand);color:#fff}
+.search{margin-top:16px;background:#fff;border:1.5px solid var(--brand);border-radius:11px;padding:13px 16px;font:500 15px Geist;display:flex;gap:10px;align-items:center;box-shadow:0 0 0 4px var(--subtle)}
+.search i{width:14px;height:14px;border:2px solid var(--mute);border-radius:50%;font-style:normal}
+.search em{margin-left:auto;font:400 12px "Geist Mono";color:var(--mute);font-style:normal}
+.hint{margin:10px 2px 14px;font:400 12px Geist;color:var(--mute)}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.r{display:grid;grid-template-columns:44px 1fr 62px 52px 76px;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font:500 13px Geist}
+.r.h{border:0;background:oklch(.985 .003 260);font:500 11px "Geist Mono";color:var(--mute);letter-spacing:.03em;padding:9px 16px}
+.th{width:44px;height:40px;border-radius:8px;background:linear-gradient(160deg,#eef0f6,#dfe3ee);position:relative}
+.th::after{content:"";position:absolute;left:13px;top:6px;width:18px;height:28px;border-radius:3px;border:2px solid #b6bdcf}
+.r small{display:block;font:400 11.5px Geist;color:var(--mute)}
+.mt{font:500 12px "Geist Mono";color:var(--ink)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.bar b{display:block;height:100%;background:var(--brand)}
+.st{font:500 11.5px Geist;border-radius:999px;padding:3px 9px;text-align:center}
+.st.ok{background:#dcfce7;color:#15803d}.st.lo{background:#fef3c7;color:#b45309}
+.chat{position:absolute;right:70px;top:300px;width:390px;background:#fff;border-radius:18px;box-shadow:0 50px 100px -25px rgba(30,30,90,.5),0 0 0 1px rgba(0,0,0,.05);overflow:hidden}
+.ch{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font:600 14px Geist}
+.ch i{width:28px;height:28px;border-radius:50%;background:var(--subtle);display:grid;place-items:center;color:var(--ink);font:700 13px Geist;font-style:normal}
+.ch small{margin-left:auto;font:400 11.5px Geist;color:var(--mute)}
+.cb{padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:oklch(.99 .002 260)}
+.me{align-self:flex-end;background:var(--brand);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;max-width:85%;font:400 13.5px Geist}
+.ai{align-self:flex-start;font:400 13.5px Geist;color:var(--fg);max-width:92%}
+.tool{font:400 11.5px "Geist Mono";color:var(--mute);display:flex;gap:6px;align-items:center}
+.tool b{color:var(--ok);font-weight:500}
+.po{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.poh{display:flex;justify-content:space-between;padding:12px 14px;font:600 13px Geist;border-bottom:1px solid var(--line)}
+.poh span{font:500 11px "Geist Mono";color:var(--mute)}
+.pl{display:flex;justify-content:space-between;padding:7px 14px;font:400 12.5px Geist;color:var(--mute)}
+.pl b{color:var(--fg);font-weight:500}
+.tot{display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);font:600 13.5px Geist}
+.int{margin:0 14px 14px;background:var(--subtle);border-radius:10px;padding:12px;font:500 12.5px Geist;color:var(--ink)}
+.int div{display:flex;gap:8px;margin-top:10px}
+.int span{padding:7px 14px;border-radius:8px;font:600 12.5px Geist}
+.int .y{background:var(--brand);color:#fff}.int .n{background:#fff;color:var(--fg);border:1px solid var(--line)}
+.ledger{position:absolute;left:150px;top:900px;width:420px;background:var(--fg);color:#e7e8ee;border-radius:14px;padding:14px 18px;font:400 12.5px/1.8 "Geist Mono";box-shadow:0 30px 60px -20px rgba(20,20,60,.6);transform:rotate(-1.5deg)}
+.ledger h4{font:500 11px "Geist Mono";color:#8b8fa3;letter-spacing:.05em;margin-bottom:4px}
+.g{color:#86efac}.rd{color:#fca5a5}.dm{color:#8b8fa3}
+</style></head><body>
+<div class="app">
+ <div class="side"><div class="lg"><i>R</i>Restock</div>
+  <div class="it">Overview</div><div class="it on">Catalog</div><div class="it">Products</div><div class="it">Inventory</div><div class="it">Suppliers</div><div class="it">Purchase orders</div><div class="it">Assistant</div></div>
+ <div class="main">
+  <div class="t"><h2>Catalog</h2><div class="seg"><span>Keyword</span><span class="on">Semantic</span></div></div>
+  <div class="search"><i></i>quiet fridge for a small apartment<em>24,512 items</em></div>
+  <p class="hint">Searching by meaning · nearest matches first</p>
+  <div class="tbl">
+   <div class="r h"><span></span><span>PRODUCT</span><span>MATCH</span><span>PRICE</span><span>STOCK</span></div>
+   <div class="r"><span class="th"></span><span>Kelvo 24" counter-depth fridge<small>10.1 cu ft · 38 dB</small></span><span class="mt">0.91<div class="bar"><b style="width:91%"></b></div></span><span>$1,129</span><span class="st lo">2 left</span></div>
+   <div class="r"><span class="th"></span><span>Nordfrost compact bottom-freezer<small>9.2 cu ft · 36 dB</small></span><span class="mt">0.88<div class="bar"><b style="width:88%"></b></div></span><span>$899</span><span class="st ok">14 in stock</span></div>
+   <div class="r"><span class="th"></span><span>Arcline slim top-freezer<small>7.5 cu ft · apartment size</small></span><span class="mt">0.84<div class="bar"><b style="width:84%"></b></div></span><span>$649</span><span class="st ok">9 in stock</span></div>
+   <div class="r"><span class="th"></span><span>Kelvo whisper mini fridge<small>4.4 cu ft · 32 dB</small></span><span class="mt">0.79<div class="bar"><b style="width:79%"></b></div></span><span>$289</span><span class="st lo">1 left</span></div>
+  </div>
+ </div>
+</div>
+<div class="chat">
+ <div class="ch"><i>✦</i>Assistant<small>acting as you · Manager</small></div>
+ <div class="cb">
+  <div class="me">Reorder the Kelvo fridges that are running low</div>
+  <div class="tool"><b>✓</b> inventory.lowStock · suppliers.find</div>
+  <div class="ai">Drafted an order from Coolline Supply for the two Kelvo models:</div>
+  <div class="po"><div class="poh">PO‑1042 · Coolline Supply<span>DRAFT</span></div>
+   <div class="pl"><span>Kelvo 24" counter-depth × 6</span><b>$5,214</b></div>
+   <div class="pl"><span>Kelvo whisper mini × 10</span><b>$1,890</b></div>
+   <div class="tot"><span>Total</span><span>$7,104</span></div>
+   <div class="int">Submit this order to Coolline Supply?<div><span class="y">Submit order</span><span class="n">Edit first</span></div></div>
+  </div>
+ </div>
+</div>
+<div class="ledger"><h4>STOCK LEDGER · append-only</h4>
+<span class="g">+6</span>&nbsp; Kelvo 24" &nbsp;<span class="dm">received PO‑1038 @ $869</span><br>
+<span class="rd">−1</span>&nbsp; Kelvo 24" &nbsp;<span class="dm">sold · avg cost $871.40</span></div>
+</body></html>
