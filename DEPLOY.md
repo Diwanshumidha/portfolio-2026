@@ -14,7 +14,22 @@ the social preview links. Use your own domain (for example `https://diwanshu.dev
 `*.vercel.app`: when you move from Cloudflare to Vercel you only repoint the domain, the canonical URL stays the
 same, and search engines see no change. Switching between two host addresses would make Google re-index the site.
 
-## Cloudflare Pages
+## CI/CD (GitHub Actions → Cloudflare Pages)
+
+`.github/workflows/deploy.yml` runs on every pull request and every push to `main`: lint, type check, the
+Cloudflare build, then `wrangler pages deploy`. Pushes to `main` go live on https://diwanshu.pages.dev; each pull
+request gets a preview link posted as a comment. Repo settings it reads (Settings → Secrets and variables → Actions):
+
+- secret `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with **Account · Cloudflare Pages · Edit**
+  (Cloudflare dashboard → My Profile → API Tokens → Create Custom Token). Without it the build still runs but
+  nothing deploys.
+- variable `CLOUDFLARE_ACCOUNT_ID`, variable `SITE_URL` (defaults to https://diwanshu.pages.dev), and optionally
+  `NEXT_PUBLIC_VIDEO_BASE_URL` once the videos move to a video host.
+
+The videos are committed in `public/video/` for now and served from Pages with the site. To move them to R2 or
+another host later: upload them, set `NEXT_PUBLIC_VIDEO_BASE_URL`, and the build drops them from the upload.
+
+## Cloudflare Pages (manual)
 
 From Git (recommended): Workers & Pages → Create → Pages → connect the GitHub repo, then
 - Build command: `npm run build:cloudflare`
@@ -51,8 +66,8 @@ video posters in `public/img`), except the four project videos, which are served
    keeping those names. The host must serve the files directly (a link that ends in `.mp4` and supports seeking),
    not a YouTube or Vimeo player page.
 2. Set `NEXT_PUBLIC_VIDEO_BASE_URL` to that folder's URL in the deployment's environment (see `.env.example`), then build.
-3. The mp4 files are git-ignored. If you deploy by uploading the folder instead of from git, delete
-   `public/video/*.mp4` first so they don't ship twice.
+3. The mp4 files are in git for now. Once they're on the host, the Cloudflare build leaves them out of the upload
+   when `NEXT_PUBLIC_VIDEO_BASE_URL` is set.
 
 ## Videos are downloaded once per device
 
